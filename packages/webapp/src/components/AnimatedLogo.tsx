@@ -145,9 +145,14 @@ export const AnimatedLogo = ({
   const tx = targetRect.x - initialRect.x;
   const ty = targetRect.y - initialRect.y;
 
+  // `absolute` (relative to the document), not `fixed`, so the hero logo
+  // scrolls with the landing content when that content is taller than the
+  // viewport. The rects above are measured at scroll 0, and once the logo
+  // moves the content overlay unmounts, so the page is unscrolled again and
+  // document and viewport coordinates coincide.
   return (
     <motion.div
-      className="fixed z-30 text-dtour-highlight pointer-events-none will-change-transform"
+      className="absolute z-30 text-dtour-highlight pointer-events-none will-change-transform"
       style={{
         left: initialRect.x,
         top: initialRect.y,

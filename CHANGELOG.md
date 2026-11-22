@@ -8,6 +8,7 @@
 - fix: the landing page fits on phones. The logo is smaller and closer to the top, the upload icon is hidden, and the intro video button reads "Intro", so the content no longer runs into the footer. The footer is now part of the layout instead of floating over it, so it can't overlap the content
 - fix: center the landing page footer on iOS Safari and let it wrap on narrow screens
 - fix: on iOS Safari, the landing content starts right below the logo instead of leaving a gap, since its offset is now based on the visible viewport height rather than CSS `vh`
+- fix: when the landing content is taller than the screen, the logo scrolls with it instead of staying fixed on top of it, and the intro/slides/marimo/MCP buttons wrap instead of overflowing on phones
 
 ## v0.5.3
 

@@ -1060,7 +1060,7 @@ const App = () => {
                 </motion.span>
                 {/* 6. Video and MCP buttons */}
                 <motion.div
-                  className="flex items-center gap-2 mt-2 pointer-events-auto"
+                  className="flex flex-wrap items-center justify-center gap-2 mt-2 pointer-events-auto"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{
