@@ -1,6 +1,6 @@
 import { motion, type Transition, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CONTENT_TOP_VH } from '../constants.ts';
+import { getHeroLayout } from '../constants.ts';
 
 type AnimatedLogoProps = {
   phase: 'drawing' | 'moving';
@@ -85,15 +85,12 @@ export const AnimatedLogo = ({
     const rect = targetEl.getBoundingClientRect();
     setTargetRect(rect);
 
-    // Cap the hero logo to the content block width so it never overflows the
-    // viewport or exceeds the example grid below it. Matches the landing
-    // content cap (max-w-lg = 512px) minus the overlay's px-4 padding.
-    const maxWidth = Math.min(512, window.innerWidth - 32);
-    const scale = Math.min(SCALE, maxWidth / rect.width);
+    const { logoWidth, contentTop } = getHeroLayout();
+    const scale = Math.min(SCALE, logoWidth / rect.width);
     const width = rect.width * scale;
     const height = rect.height * scale;
     const x = (window.innerWidth - width) / 2;
-    const y = window.innerHeight * CONTENT_TOP_VH - height;
+    const y = contentTop - height;
     setInitialRect({ x, y, width, height });
   }, []);
 
@@ -148,9 +145,14 @@ export const AnimatedLogo = ({
   const tx = targetRect.x - initialRect.x;
   const ty = targetRect.y - initialRect.y;
 
+  // `absolute` (relative to the document), not `fixed`, so the hero logo
+  // scrolls with the landing content when that content is taller than the
+  // viewport. The rects above are measured at scroll 0, and once the logo
+  // moves the content overlay unmounts, so the page is unscrolled again and
+  // document and viewport coordinates coincide.
   return (
     <motion.div
-      className="fixed z-30 text-dtour-highlight pointer-events-none will-change-transform"
+      className="absolute z-30 text-dtour-highlight pointer-events-none will-change-transform"
       style={{
         left: initialRect.x,
         top: initialRect.y,
