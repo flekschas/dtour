@@ -1087,7 +1087,9 @@ const App = () => {
                     className="flex items-center gap-1.5 text-xs text-dtour-text-muted/80 hover:text-dtour-text border border-dtour-surface hover:bg-dtour-surface rounded-full px-3 py-1.5 transition-colors cursor-pointer select-none"
                   >
                     <PresentationChartIcon size={16} weight="fill" />
-                    <span className="whitespace-nowrap">See Slides</span>
+                    <span className="whitespace-nowrap">
+                      <span className="hidden sm:inline">See </span>Slides
+                    </span>
                   </a>
                   <a
                     href={MARIMO_DEMO_URL}
@@ -1096,7 +1098,9 @@ const App = () => {
                     className="flex items-center gap-1.5 text-xs text-dtour-text-muted/80 hover:text-dtour-text border border-dtour-surface hover:bg-dtour-surface rounded-full px-3 py-1.5 transition-colors cursor-pointer select-none"
                   >
                     <NotebookIcon size={16} weight="fill" />
-                    <span className="whitespace-nowrap">Use in Marimo</span>
+                    <span className="whitespace-nowrap">
+                      <span className="hidden sm:inline">Use in </span>Marimo
+                    </span>
                   </a>
                   <button
                     type="button"
@@ -1104,7 +1108,9 @@ const App = () => {
                     onClick={() => setMcpOpen(true)}
                   >
                     <RobotIcon size={16} weight="fill" />
-                    <span className="whitespace-nowrap">Install MCP</span>
+                    <span className="whitespace-nowrap">
+                      <span className="hidden sm:inline">Install </span>MCP
+                    </span>
                   </button>
                 </motion.div>
               </>
@@ -1200,7 +1206,9 @@ const App = () => {
                         className="flex items-center gap-1.5 text-xs text-dtour-text-muted/80 hover:text-dtour-text border border-dtour-surface hover:bg-dtour-surface rounded-full px-3 py-1.5 transition-colors cursor-pointer select-none"
                       >
                         <NotebookIcon size={16} weight="fill" />
-                        <span className="whitespace-nowrap">Use in Marimo</span>
+                        <span className="whitespace-nowrap">
+                          <span className="hidden sm:inline">Use in </span>Marimo
+                        </span>
                       </a>
                       <button
                         type="button"
@@ -1211,7 +1219,9 @@ const App = () => {
                         }}
                       >
                         <RobotIcon size={16} weight="fill" />
-                        <span className="whitespace-nowrap">Install MCP</span>
+                        <span className="whitespace-nowrap">
+                          <span className="hidden sm:inline">Install </span>MCP
+                        </span>
                       </button>
                     </div>
                   </>

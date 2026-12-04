@@ -9,6 +9,7 @@
 - fix: center the landing page footer on iOS Safari and let it wrap on narrow screens
 - fix: on iOS Safari, the landing content starts right below the logo instead of leaving a gap, since its offset is now based on the visible viewport height rather than CSS `vh`
 - fix: when the landing content is taller than the screen, the logo scrolls with it instead of staying fixed on top of it, and the intro/slides/marimo/MCP buttons wrap instead of overflowing on phones
+- chore: on small screens, the home page buttons read "Slides", "Marimo", and "MCP" instead of "See Slides", "Use in Marimo", and "Install MCP"
 
 ## v0.5.3
 
